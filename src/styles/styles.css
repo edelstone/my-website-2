@@ -176,10 +176,10 @@ a:not([class]) {
 ul {
   margin-bottom: 0;
   padding-left: 2rem;
-}
 
-ul li+li {
-  margin-top: 0.5rem;
+  li + li {
+    margin-top: 0.5rem;
+  }
 }
 
 h1 {
@@ -271,33 +271,29 @@ h2 {
   gap: 1rem;
   padding: 0 0.5rem;
   margin-top: 0.5rem;
-}
 
-.nav a {
-  padding: 0.25rem 0.5rem;
-  border-radius: var(--radius-primary);
-  color: var(--color-dark);
-  text-decoration: none;
-}
+  a {
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-primary);
+    color: var(--color-dark);
+    text-decoration: none;
 
-.nav a:is(:hover, :focus-visible) {
-  background-color: var(--color-tan);
+    &:is(:hover, :focus-visible) {
+      background-color: var(--color-tan);
+    }
+  }
 }
 
 .homebase {
   display: grid;
   grid-template-columns: 18rem 1fr;
   gap: 2rem;
-}
 
-@media only screen and (max-width: 50rem) {
-  .homebase {
+  @media only screen and (max-width: 50rem) {
     gap: 1.5rem;
   }
-}
 
-@media only screen and (max-width: 40rem) {
-  .homebase {
+  @media only screen and (max-width: 40rem) {
     grid-template-columns: 1fr;
   }
 }
@@ -336,17 +332,17 @@ h2 {
   padding: 1rem;
   background-color: var(--color-tan);
   border-radius: var(--radius-primary);
-}
 
-.writing-inline img {
-  border-radius: var(--radius-small);
-}
+  img {
+    border-radius: var(--radius-small);
+  }
 
-.writing-inline figcaption {
-  margin-top: 0.5rem;
-  text-align: center;
-  font-size: 1rem;
-  font-style: italic;
+  figcaption {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 1rem;
+    font-style: italic;
+  }
 }
 
 .work-sections {
@@ -358,16 +354,12 @@ h2 {
   margin-top: 2rem;
   display: grid;
   gap: 2rem;
-}
 
-@media only screen and (max-width: 50rem) {
-  .work-grid {
+  @media only screen and (max-width: 50rem) {
     gap: 1.5rem;
   }
-}
 
-@media only screen and (max-width: 40rem) {
-  .work-grid {
+  @media only screen and (max-width: 40rem) {
     gap: 2rem;
   }
 }
@@ -376,16 +368,12 @@ h2 {
   display: grid;
   gap: 2rem;
   grid-template-columns: repeat(2, 1fr);
-}
 
-@media only screen and (max-width: 50rem) {
-  .work-row {
+  @media only screen and (max-width: 50rem) {
     gap: 1.5rem;
   }
-}
 
-@media only screen and (max-width: 40rem) {
-  .work-row {
+  @media only screen and (max-width: 40rem) {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
@@ -397,33 +385,33 @@ h2 {
   background-color: var(--color-tan);
   overflow: hidden;
   text-decoration: none;
-}
 
-.work-card:is(:hover, :focus-visible) h3 {
-  text-decoration: none;
-}
+  &:is(:hover, :focus-visible) h3 {
+    text-decoration: none;
+  }
 
-.work-card figure {
-  margin: 0;
-}
+  figure {
+    margin: 0;
 
-.work-card figure figcaption {
-  padding: 1rem;
-  color: var(--color-dark);
-}
+    figcaption {
+      padding: 1rem;
+      color: var(--color-dark);
 
-.work-card figure figcaption h3 {
-  margin-bottom: 0.5rem;
-  font-weight: bold;
-  font-size: 1.5rem;
-  line-height: 1.5;
-  margin: 0;
-  text-decoration: underline;
-}
+      h3 {
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        line-height: 1.5;
+        margin: 0;
+        text-decoration: underline;
+      }
 
-.work-card figure figcaption p {
-  margin: 0;
-  font-size: 1.25rem;
+      p {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+    }
+  }
 }
 
 .case-study-header {
@@ -464,22 +452,22 @@ h2 {
 
 .case-study-overview {
   margin-top: 2rem;
-}
 
-.case-study-overview ul {
-  padding: 0;
-  margin: 0;
-  display: grid;
-  list-style: none;
-  gap: 1rem;
-}
+  ul {
+    padding: 0;
+    margin: 0;
+    display: grid;
+    list-style: none;
+    gap: 1rem;
+  }
 
-.case-study-overview li {
-  padding: 0.75rem 1rem;
-  background-color: var(--color-tan);
-  border-left: 0.5rem solid var(--color-brown);
-  margin: 0;
-  border-radius: var(--radius-small);
+  li {
+    padding: 0.75rem 1rem;
+    background-color: var(--color-tan);
+    border-left: 0.5rem solid var(--color-brown);
+    margin: 0;
+    border-radius: var(--radius-small);
+  }
 }
 
 .case-study-content {
@@ -510,23 +498,23 @@ h2 {
 
 .case-study-image-block {
   margin: 5rem auto;
+  width: min(100vw - 2rem, 70rem);
+  margin-inline: calc(50% - min(50vw - 1rem, 35rem));
   background-color: var(--color-tan);
   padding: 1rem;
   border-radius: var(--radius-primary);
-}
 
-@media only screen and (max-width: 40rem) {
-  .case-study-image-block {
+  @media only screen and (max-width: 40rem) {
     margin-block: 3rem;
   }
-}
 
-.case-study-image-block img:not([class]) {
-  border-radius: var(--radius-small);
-}
+  img:not([class]) {
+    border-radius: var(--radius-small);
+  }
 
-.case-study-image-block figure {
-  margin: 0;
+  figure {
+    margin: 0;
+  }
 }
 
 .case-study-image-caption {
@@ -542,18 +530,11 @@ h2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-}
 
-@media only screen and (max-width: 40rem) {
-  .case-study-image-grid {
+  @media only screen and (max-width: 40rem) {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
-}
-
-.case-study-image-block {
-  width: min(100vw - 2rem, 70rem);
-  margin-inline: calc(50% - min(50vw - 1rem, 35rem));
 }
 
 .case-study-browser-frame {
@@ -646,26 +627,26 @@ h2 {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-}
 
-.skip-to-main:focus-visible {
-  margin: 0;
-  overflow: visible;
-  clip-path: none;
-  white-space: normal;
-  transition: none;
-  left: 1rem;
-  top: 1rem;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  font-size: 1rem;
-  color: var(--color-light);
-  background: var(--color-dark);
-  padding: 0.5rem 1rem;
-  text-decoration: none;
-  z-index: 3;
-  border-radius: var(--radius-primary);
+  &:focus-visible {
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    transition: none;
+    left: 1rem;
+    top: 1rem;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    font-size: 1rem;
+    color: var(--color-light);
+    background: var(--color-dark);
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    z-index: 3;
+    border-radius: var(--radius-primary);
+  }
 }
 
 .not-found img {
