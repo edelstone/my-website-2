@@ -12,7 +12,7 @@ This is the source code for my portfolio website. You’re free to use any of th
 
 - [Astro](https://astro.build)
 - [PhotoSwipe](https://photoswipe.com)
-- [Sass](https://sass-lang.com)
+- [Sharp](https://sharp.pixelplumbing.com)
 
 ## Local development
 

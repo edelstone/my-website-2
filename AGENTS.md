@@ -5,7 +5,7 @@ Project context and constraints observed so far.
 ## Build and Assets
 
 - Source images live in `src/images`.
-- Images are optimized by Astro's native asset pipeline during build.
+- Images are optimized by Astro's native asset pipeline during build, using Sharp.
 - Shared image lookup lives in `src/data/images.ts`.
 - The main image wrapper is `src/components/Picture.astro`, which uses `astro:assets`.
 - Optimized image output is generated under Astro's build assets, not committed source files.
@@ -25,12 +25,12 @@ Project context and constraints observed so far.
 - Astro page files live in `src/pages/`.
 - Shared UI components live in `src/components/`.
 - Layouts live in `src/layouts/`.
-- `src/styles/` contains Sass sources.
+- `src/styles/` contains CSS sources.
 
 ## Styles
 
-- Sass sources live in `src/styles`.
-- Breakpoints are defined in `src/styles/_variables.scss`.
+- CSS sources live in `src/styles`.
+- The compiled stylesheet entry is `src/styles/styles.css`.
 
 ## General
 
