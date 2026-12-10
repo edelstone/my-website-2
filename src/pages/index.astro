@@ -10,15 +10,12 @@ const portraitSizes = "(max-width: 40rem) 100vw, 18rem";
     <div class="homebase-visual">
       <Picture
         name="me-portrait"
-        class="homebase-portrait"
-        decorative
-        sizes={portraitSizes}
-        loading="eager"
-        fetchpriority="high"
-      />
-      <Picture
-        name="me-landscape"
-        class="homebase-landscape"
+        artDirection={[
+          {
+            name: "me-landscape",
+            media: "(max-width: 40rem)",
+          },
+        ]}
         decorative
         sizes={portraitSizes}
         loading="eager"

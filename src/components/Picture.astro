@@ -4,6 +4,10 @@ import { getImageByName } from "../data/images";
 
 type Props = {
   alt?: string;
+  artDirection?: {
+    media: string;
+    name: string;
+  }[];
   caption?: string;
   class?: string;
   decoding?: "async" | "sync" | "auto";
@@ -21,6 +25,7 @@ type Props = {
 
 const {
   alt = "",
+  artDirection = [],
   caption,
   class: className = "",
   decoding = "async",
@@ -73,6 +78,25 @@ const lightboxImage = lightbox
       format: imageFormat,
     })
   : null;
+
+const artDirectionSources = await Promise.all(
+  artDirection.map(async ({ media, name }) => {
+    const sourceImage = getImageByName(name);
+    const sourceWidths = getEffectiveWidths(sourceImage, widths);
+    const sourceDefaultWidth = getDefaultWidth(sourceWidths);
+    const sourceWebpImage = await getImage({
+      src: sourceImage,
+      width: sourceDefaultWidth,
+      widths: sourceWidths,
+      format: "webp",
+    });
+
+    return {
+      media,
+      srcSet: sourceWebpImage.srcSet.attribute,
+    };
+  }),
+);
 ---
 
 {
@@ -87,6 +111,14 @@ const lightboxImage = lightbox
       data-pswp-caption={caption || undefined}
     >
       <picture>
+        {artDirectionSources.map((source) => (
+          <source
+            media={source.media}
+            type="image/webp"
+            srcset={source.srcSet}
+            sizes={sizes}
+          />
+        ))}
         {webpImage && (
           <source
             type="image/webp"
@@ -115,6 +147,14 @@ const lightboxImage = lightbox
   ) : caption ? (
     <figure class="case-study-image-frame">
       <picture>
+        {artDirectionSources.map((source) => (
+          <source
+            media={source.media}
+            type="image/webp"
+            srcset={source.srcSet}
+            sizes={sizes}
+          />
+        ))}
         {webpImage && (
           <source
             type="image/webp"
@@ -142,6 +182,14 @@ const lightboxImage = lightbox
     </figure>
   ) : (
     <picture>
+      {artDirectionSources.map((source) => (
+        <source
+          media={source.media}
+          type="image/webp"
+          srcset={source.srcSet}
+          sizes={sizes}
+        />
+      ))}
       {webpImage && (
         <source
           type="image/webp"

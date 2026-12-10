@@ -8,7 +8,7 @@
   --color-blue: #005198;
   --radius-primary: 8px;
   --radius-small: 2px;
-  --font-primary: "Lausanne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-primary: "Lausanne", sans-serif;
 }
 
 /* A (more) Modern CSS Reset: https://piccalil.li/blog/a-more-modern-css-reset */
@@ -132,16 +132,12 @@ textarea:not([rows]) {
 
 html {
   background-color: var(--color-light);
-}
 
-@media only screen and (max-width: 50rem) {
-  html {
+  @media only screen and (max-width: 50rem) {
     font-size: 92.5%;
   }
-}
 
-@media only screen and (max-width: 40rem) {
-  html {
+  @media only screen and (max-width: 40rem) {
     font-size: 87.5%;
   }
 }
@@ -161,10 +157,8 @@ img {
 main {
   padding: 1rem;
   margin: 3rem 0;
-}
 
-@media only screen and (max-width: 50rem) {
-  main {
+  @media only screen and (max-width: 50rem) {
     margin: 1.5rem 0;
   }
 }
@@ -177,7 +171,7 @@ ul {
   margin-bottom: 0;
   padding-left: 2rem;
 
-  li + li {
+  li+li {
     margin-top: 0.5rem;
   }
 }
@@ -186,10 +180,8 @@ h1 {
   font-size: 2.5rem;
   margin-top: 0;
   line-height: 1.2;
-}
 
-@media only screen and (max-width: 40rem) {
-  h1 {
+  @media only screen and (max-width: 40rem) {
     font-size: 2.2rem;
   }
 }
@@ -296,32 +288,15 @@ h2 {
   @media only screen and (max-width: 40rem) {
     grid-template-columns: 1fr;
   }
-}
 
-.homebase-visual .homebase-landscape {
-  display: none;
-}
-
-@media only screen and (max-width: 40rem) {
-  .homebase-visual .homebase-portrait {
-    display: none;
-  }
-
-  .homebase-visual .homebase-landscape {
-    display: block;
+  img {
+    border-radius: var(--radius-primary);
+    border: 2px solid var(--color-dark);
+    width: 100%;
   }
 }
 
-.homebase-visual img {
-  border-radius: var(--radius-primary);
-  border: 2px solid var(--color-dark);
-  width: 100%;
-}
-
-.about-section {
-  padding-bottom: 1rem;
-}
-
+.about-section,
 .writing-section {
   padding-bottom: 1rem;
 }
